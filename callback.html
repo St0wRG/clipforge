@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipForge — connexion TikTok</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#0d0e12;color:#e9e7e0;display:flex;
+       min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}
+  .box{max-width:520px}
+  code{background:#1c1f27;padding:2px 8px;border-radius:6px;word-break:break-all}
+  a.btn{display:inline-block;margin-top:18px;background:#25f4ee;color:#0d0e12;
+        text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2 id="t">Connexion à ClipForge…</h2>
+  <p id="m">Redirection vers ton dashboard local…</p>
+  <a id="lien" class="btn" style="display:none">Ouvrir le dashboard</a>
+</div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var code = p.get('code'), state = p.get('state'), err = p.get('error');
+  var base = 'http://localhost:5877/tiktok/callback';
+  if (err) {
+    document.getElementById('t').textContent = 'Autorisation refusée';
+    document.getElementById('m').textContent = err + ' — ' + (p.get('error_description') || '');
+  } else if (code) {
+    var url = base + '?code=' + encodeURIComponent(code) + '&state=' + encodeURIComponent(state || '');
+    document.getElementById('lien').href = url;
+    document.getElementById('lien').style.display = 'inline-block';
+    location.replace(url); // renvoi automatique vers le dashboard (le dashboard doit tourner)
+  } else {
+    document.getElementById('t').textContent = 'Aucun code reçu';
+    document.getElementById('m').textContent = 'Relance la connexion depuis le dashboard.';
+  }
+</script>
+</body>
+</html>
